@@ -22,7 +22,6 @@ const emits = defineEmits(['update:modelValue'])
 const timePartMask = { mask: '##' }
 
 const updateModelValue = val => {
-  console.log(val)
   if (val.length > 2) return
   emits('update:modelValue', normalizeEdgeTimePart(val))
 }
