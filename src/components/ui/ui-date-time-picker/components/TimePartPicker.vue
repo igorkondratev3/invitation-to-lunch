@@ -22,14 +22,19 @@ const emits = defineEmits(['update:modelValue'])
 const timePartMask = { mask: '##' }
 
 const updateModelValue = val => {
+  console.log(val)
   if (val.length > 2) return
-  emits('update:modelValue', normalizeTimePart(val))
+  emits('update:modelValue', normalizeEdgeTimePart(val))
 }
 
 const normalizeTimePart = val => {
+  return String(val).padStart(2, '0')
+}
+
+const normalizeEdgeTimePart = val => {
   if (Number(val) > props.maxValue) return String(props.maxValue).padStart(2, '0')
   if (Number(val) < props.minValue) return String(props.minValue).padStart(2, '0')
-  return String(val).padStart(2, '0')
+  return String(val)
 }
 </script>
 
@@ -52,6 +57,7 @@ const normalizeTimePart = val => {
     @update:modelValue="updateModelValue"
     @keydown.up="updateModelValue(String(Number(modelValue) + 1))"
     @keydown.down="updateModelValue(String(Number(modelValue) - 1))"
+    @update:focused="updateModelValue(normalizeTimePart(modelValue))"
   />
   <v-btn
     class="time-part-button"
